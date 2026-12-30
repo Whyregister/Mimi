@@ -34,3 +34,17 @@ tests/**/obj/
 .codex/
 skills-full*.json
 **/BattleExperience/
+
+# Local private dependencies, runtime assets & release drops (ADR-0002: never commit)
+/releses/
+/dependencies/
+/content/assets/
+/content/data/
+/content/game_swf/
+/content/protocol/
+/content/runtimes/
+/src/Mimi/app.ico
+/src/Mimi/Branding/
+/src/Mimi/Resources/Runtime/
+/src/Mimi.Security/AtwiqPXrmpXXeNGIMs.1AtWFd0Ny0RQ5gwUXL
+/src/Mimi.Security/Obue2v8DJiie2GjpHW.Vs6Xchx55W3yWLagGs
