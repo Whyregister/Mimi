@@ -47,8 +47,34 @@ internal static class CodexBattleAdvisor
 		DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
 	};
 
-	internal static string Executable => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-		@"npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe");
+	internal static string Executable => ResolveExecutable();
+
+	private static string ResolveExecutable()
+	{
+		string npmPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+			@"npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\bin\codex.exe");
+		if (File.Exists(npmPath)) return npmPath;
+
+		string standalonePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+			@"Programs\OpenAI\Codex\bin\codex.exe");
+		if (File.Exists(standalonePath)) return standalonePath;
+
+		string? pathEnv = Environment.GetEnvironmentVariable("PATH");
+		if (!string.IsNullOrEmpty(pathEnv))
+		{
+			foreach (string entry in pathEnv.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+			{
+				try
+				{
+					string candidate = Path.Combine(entry.Trim('"'), "codex.exe");
+					if (File.Exists(candidate)) return candidate;
+				}
+				catch (ArgumentException) { }
+			}
+		}
+
+		return npmPath;
+	}
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string?> References = new();
 	private static string? Reference(string key) => References.GetOrAdd(key, ReadReference);
 	private static string? ReadReference(string key)
