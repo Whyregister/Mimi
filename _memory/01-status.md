@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-30
+updated: 2026-12-31
 updated_by: agent:antigravity
 ---
 
@@ -13,6 +13,7 @@ updated_by: agent:antigravity
 
 ## 最近进展
 
+- 2026-12-31：同步上游 `5ff3875`（DeepSeek API 选招与 Key 录入弹窗、自动匹配、大量论坛与新宠 Skill 资料及回归测试）至 `rockfight-upstream/main` 并零冲突合入 `custom`；Release/Debug 0 警告 0 错误编通，`CombatRecoveryChecks --advice` 全量通过（675 项路由/威胁 + 544 项实时推荐），见 [日志](worklog/2026/2026-12-31-antigravity-merge-upstream-deepseek-automatch.md)。
 - 2026-12-30：确立 `custom` 自制分支 + `../rockfight-upstream`（`main` 上游镜像）的 `git worktree` 双目录同步架构，完成首次提交并推送 `origin/custom`，见 [日志](worklog/2026/2026-12-30-antigravity-custom-branch-and-worktree.md)。
 - 2026-12-30：改进 `CodexBattleAdvisor.Executable` 自动查找独立版与 PATH 中的 Codex CLI，重编 Release/Debug 并通过 `CombatRecoveryChecks --advice`（WP-0003 进行中），见 [日志](worklog/2026/2026-12-30-antigravity-codex-cli-autodetect.md)。
 - 2026-12-30：完善 `.gitignore` 隔离私有资源路径，从本地成品运行包归位依赖与内嵌资源，完整编通 `Mimi.sln`（Release/Debug 均 0 警告 0 错误）并跑通 `CombatRecoveryChecks --advice`（WP-0002 完成），见 [日志](worklog/2026/2026-12-30-antigravity-first-release-build.md)。
